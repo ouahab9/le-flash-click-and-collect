@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -10,7 +11,9 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Commandes — Le Flash</title>
+    <title>Commandes — Le Flash...
+    
+    </title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -364,9 +367,10 @@
                 .7fr
                 1fr
                 1fr
+                1fr
                 .5fr;
 
-            gap: 15px;
+            gap: 12px;
             align-items: center;
         }
 
@@ -461,6 +465,28 @@
             color: #b91c1c;
         }
 
+        /* PAYMENT */
+
+        .payment-paid {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .payment-pending {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .payment-failed {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .payment-unknown {
+            background: #f4f4f5;
+            color: #52525b;
+        }
+
         .show {
             display: inline-block;
             border: 1px solid #e4e4e7;
@@ -494,7 +520,7 @@
 
         /* RESPONSIVE */
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1250px) {
 
             .orders-head {
                 display: none;
@@ -568,11 +594,9 @@
 
 </head>
 
-
 <body>
 
 <div class="layout">
-
 
     <!-- SIDEBAR -->
 
@@ -594,13 +618,11 @@
 
         </div>
 
-
         <nav class="navigation">
 
             <div class="nav-label">
                 Menu
             </div>
-
 
             <a
                 href="{{ route('dashboard') }}"
@@ -610,7 +632,6 @@
                 <span class="nav-text">Dashboard</span>
             </a>
 
-
             <a
                 href="{{ route('admin.orders.index') }}"
                 class="nav-item active"
@@ -618,7 +639,6 @@
                 <span class="nav-icon">▣</span>
                 <span class="nav-text">Commandes</span>
             </a>
-
 
             <a
                 href="{{ route('admin.products.index') }}"
@@ -628,7 +648,6 @@
                 <span class="nav-text">Produits</span>
             </a>
 
-
             <a
                 href="{{ route('admin.categories.index') }}"
                 class="nav-item"
@@ -637,14 +656,12 @@
                 <span class="nav-text">Catégories</span>
             </a>
 
-
             <div
                 style="margin-top:28px;"
                 class="nav-label"
             >
                 Gestion
             </div>
-
 
             <a
                 href="{{ route('admin.pickup-slots.index') }}"
@@ -656,19 +673,13 @@
 
         </nav>
 
-
         <div class="sidebar-bottom">
 
             <div class="admin-user">
 
                 <div class="avatar">
-
-                    {{ strtoupper(
-                        substr(auth()->user()->name, 0, 1)
-                    ) }}
-
+                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
-
 
                 <div class="admin-info">
 
@@ -683,7 +694,6 @@
                 </div>
 
             </div>
-
 
             <form
                 method="POST"
@@ -705,11 +715,9 @@
 
     </aside>
 
-
     <!-- MAIN -->
 
     <main class="main">
-
 
         <header class="topbar">
 
@@ -727,9 +735,7 @@
 
         </header>
 
-
         <div class="content">
-
 
             @if(session('success'))
 
@@ -739,7 +745,6 @@
 
             @endif
 
-
             @if(session('error'))
 
                 <div class="message error">
@@ -748,11 +753,9 @@
 
             @endif
 
-
             <!-- RECHERCHE + FILTRES -->
 
             <section class="filters">
-
 
                 <form
                     method="GET"
@@ -770,7 +773,6 @@
 
                     @endif
 
-
                     <input
                         type="search"
                         name="search"
@@ -779,14 +781,12 @@
                         placeholder="Numéro de commande, nom ou téléphone..."
                     >
 
-
                     <button
                         type="submit"
                         class="search-button"
                     >
                         Rechercher
                     </button>
-
 
                     @if($search || $status)
 
@@ -801,9 +801,7 @@
 
                 </form>
 
-
                 <div class="status-filters">
-
 
                     <a
                         href="{{ route('admin.orders.index', array_filter([
@@ -817,7 +815,6 @@
                             {{ $counts['all'] }}
                         </span>
                     </a>
-
 
                     <a
                         href="{{ route('admin.orders.index', array_filter([
@@ -833,7 +830,6 @@
                         </span>
                     </a>
 
-
                     <a
                         href="{{ route('admin.orders.index', array_filter([
                             'status' => 'accepted',
@@ -847,7 +843,6 @@
                             {{ $counts['accepted'] }}
                         </span>
                     </a>
-
 
                     <a
                         href="{{ route('admin.orders.index', array_filter([
@@ -863,7 +858,6 @@
                         </span>
                     </a>
 
-
                     <a
                         href="{{ route('admin.orders.index', array_filter([
                             'status' => 'ready',
@@ -877,7 +871,6 @@
                             {{ $counts['ready'] }}
                         </span>
                     </a>
-
 
                     <a
                         href="{{ route('admin.orders.index', array_filter([
@@ -893,7 +886,6 @@
                         </span>
                     </a>
 
-
                     <a
                         href="{{ route('admin.orders.index', array_filter([
                             'status' => 'cancelled',
@@ -908,16 +900,13 @@
                         </span>
                     </a>
 
-
                 </div>
 
             </section>
 
-
             <!-- LISTE -->
 
             <div class="panel">
-
 
                 <div class="panel-header">
 
@@ -958,21 +947,16 @@
 
                         </h2>
 
-
                         <div class="count">
-
                             {{ $orders->total() }}
                             commande(s) trouvée(s)
-
                         </div>
 
                     </div>
 
                 </div>
 
-
                 @if($orders->count())
-
 
                     <div class="orders-head">
 
@@ -980,17 +964,17 @@
                         <div>Client</div>
                         <div>Total</div>
                         <div>Retrait</div>
+                        <div>Paiement</div>
                         <div>Statut</div>
                         <div></div>
 
                     </div>
 
-
                     @foreach($orders as $order)
-
 
                         <div class="order-row">
 
+                            <!-- COMMANDE -->
 
                             <div>
 
@@ -999,16 +983,13 @@
                                 </div>
 
                                 <div class="date">
-
                                     Créée le
-
-                                    {{ $order->created_at
-                                        ->format('d/m/Y H:i') }}
-
+                                    {{ $order->created_at->format('d/m/Y H:i') }}
                                 </div>
 
                             </div>
 
+                            <!-- CLIENT -->
 
                             <div>
 
@@ -1022,6 +1003,7 @@
 
                             </div>
 
+                            <!-- TOTAL -->
 
                             <div class="total">
 
@@ -1034,56 +1016,73 @@
 
                             </div>
 
+                            <!-- RETRAIT -->
 
                             <div>
 
-                                <div
-                                    style="
-                                        font-size:12px;
-                                        font-weight:700;
-                                    "
-                                >
+                                @if($order->pickupSlot)
 
-                                    @if($order->pickup_date)
+                                    <div style="font-size:12px;font-weight:700;">
 
-                                        {{ $order->pickup_date
-                                            ->format('d/m/Y') }}
+                                        {{ $order->pickupSlot->date->format('d/m/Y') }}
 
-                                    @else
+                                    </div>
 
+                                    <div class="date">
+
+                                        {{ substr($order->pickupSlot->start_time, 0, 5) }}
                                         —
+                                        {{ substr($order->pickupSlot->end_time, 0, 5) }}
 
-                                    @endif
+                                    </div>
 
-                                </div>
+                                @else
 
+                                    <span class="date">
+                                        Aucun créneau
+                                    </span>
 
-                                <div class="date">
-
-                                    @if($order->pickup_time)
-
-                                        {{ substr(
-                                            $order->pickup_time,
-                                            0,
-                                            5
-                                        ) }}
-
-                                    @else
-
-                                        —
-
-                                    @endif
-
-                                </div>
+                                @endif
 
                             </div>
 
+                            <!-- PAIEMENT -->
 
                             <div>
 
+                                @if($order->payment_status === 'paid')
+
+                                    <span class="status payment-paid">
+                                        Payée
+                                    </span>
+
+                                @elseif($order->payment_status === 'pending')
+
+                                    <span class="status payment-pending">
+                                        À payer
+                                    </span>
+
+                                @elseif($order->payment_status === 'failed')
+
+                                    <span class="status payment-failed">
+                                        Échoué
+                                    </span>
+
+                                @else
+
+                                    <span class="status payment-unknown">
+                                        Inconnu
+                                    </span>
+
+                                @endif
+
+                            </div>
+
+                            <!-- STATUT DE LA COMMANDE -->
+
+                            <div>
 
                                 @switch($order->status)
-
 
                                     @case('pending')
 
@@ -1093,7 +1092,6 @@
 
                                         @break
 
-
                                     @case('accepted')
 
                                         <span class="status accepted">
@@ -1101,7 +1099,6 @@
                                         </span>
 
                                         @break
-
 
                                     @case('preparing')
 
@@ -1111,7 +1108,6 @@
 
                                         @break
 
-
                                     @case('ready')
 
                                         <span class="status ready">
@@ -1119,7 +1115,6 @@
                                         </span>
 
                                         @break
-
 
                                     @case('picked_up')
 
@@ -1129,7 +1124,6 @@
 
                                         @break
 
-
                                     @case('cancelled')
 
                                         <span class="status cancelled">
@@ -1138,19 +1132,17 @@
 
                                         @break
 
-
                                     @default
 
                                         <span class="status">
                                             {{ $order->status }}
                                         </span>
 
-
                                 @endswitch
-
 
                             </div>
 
+                            <!-- ACTION -->
 
                             <div>
 
@@ -1166,12 +1158,9 @@
 
                             </div>
 
-
                         </div>
 
-
                     @endforeach
-
 
                     @if($orders->hasPages())
 
@@ -1181,26 +1170,17 @@
 
                     @endif
 
-
                 @else
-
 
                     <div class="empty">
 
-                        <div
-                            style="
-                                font-size:35px;
-                                margin-bottom:15px;
-                            "
-                        >
+                        <div style="font-size:35px;margin-bottom:15px;">
                             ▣
                         </div>
-
 
                         <strong>
                             Aucune commande trouvée
                         </strong>
-
 
                         <div style="margin-top:5px;">
 
@@ -1221,7 +1201,6 @@
 
                         </div>
 
-
                         @if($search || $status)
 
                             <div style="margin-top:20px;">
@@ -1239,9 +1218,7 @@
 
                     </div>
 
-
                 @endif
-
 
             </div>
 

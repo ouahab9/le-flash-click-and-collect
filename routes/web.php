@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PickupSlotController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\TabletOrderController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
@@ -54,10 +55,14 @@ Route::post('/commande', [CheckoutController::class, 'store'])
     ->name('checkout.store');
 
 Route::get(
+    '/commande/paiement/retour/{order}',
+    [CheckoutController::class, 'paymentReturn']
+)->name('checkout.payment-return');
+
+Route::get(
     '/commande/succes/{order}',
     [CheckoutController::class, 'success']
-)
-    ->name('checkout.success');
+)->name('checkout.success');
 
 /*
 |--------------------------------------------------------------------------
@@ -65,33 +70,16 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
-Route::get(
-    '/suivi',
-    [OrderTrackingController::class, 'index']
-)
+Route::get('/suivi', [OrderTrackingController::class, 'index'])
     ->name('tracking.index');
 
-Route::post(
-    '/suivi',
-    [OrderTrackingController::class, 'search']
-)
+Route::post('/suivi', [OrderTrackingController::class, 'search'])
     ->name('tracking.search');
-
-/*
-|--------------------------------------------------------------------------
-| SUIVI AUTOMATIQUE DU STATUT
-|--------------------------------------------------------------------------
-|
-| Cette route est appelée automatiquement par JavaScript
-| depuis la page de suivi.
-|
-*/
 
 Route::post(
     '/suivi/statut',
     [OrderTrackingController::class, 'status']
-)
-    ->name('tracking.status');
+)->name('tracking.status');
 
 /*
 |--------------------------------------------------------------------------
@@ -103,10 +91,7 @@ Route::get(
     '/dashboard',
     [DashboardController::class, 'index']
 )
-    ->middleware([
-        'auth',
-        'admin',
-    ])
+    ->middleware(['auth', 'admin'])
     ->name('dashboard');
 
 /*
@@ -115,13 +100,26 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
-Route::middleware([
-    'auth',
-    'admin',
-])
+Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | TABLETTE
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/tablette',
+            [TabletOrderController::class, 'index']
+        )->name('tablet.index');
+
+        Route::patch(
+            '/tablette/{order}',
+            [TabletOrderController::class, 'update']
+        )->name('tablet.update');
 
         /*
         |--------------------------------------------------------------------------
@@ -132,32 +130,34 @@ Route::middleware([
         Route::get(
             '/commandes',
             [OrderController::class, 'index']
-        )
-            ->name('orders.index');
+        )->name('orders.index');
 
         Route::get(
             '/commandes/{order}',
             [OrderController::class, 'show']
-        )
-            ->name('orders.show');
+        )->name('orders.show');
 
         Route::patch(
             '/commandes/{order}/statut',
             [OrderController::class, 'updateStatus']
-        )
-            ->name('orders.status');
+        )->name('orders.status');
+
+        // Enregistrer un paiement reçu au magasin
+        Route::patch(
+            '/commandes/{order}/paiement',
+            [OrderController::class, 'markPaymentReceived']
+        )->name('orders.payment');
 
         /*
         |--------------------------------------------------------------------------
-        | MODIFICATION RAPIDE DU STOCK
+        | STOCK
         |--------------------------------------------------------------------------
         */
 
         Route::patch(
             '/produits/{product}/stock',
             [ProductController::class, 'updateStock']
-        )
-            ->name('products.stock');
+        )->name('products.stock');
 
         /*
         |--------------------------------------------------------------------------

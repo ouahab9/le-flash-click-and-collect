@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7e378438dc1a9fa6d3b3b46aabdee3cf",
+    "content-hash": "7e15bf5c7884921375e39915bc0a3687",
     "packages": [
         {
             "name": "brick/math",
@@ -3510,6 +3510,77 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.9.3"
             },
             "time": "2026-06-18T03:57:49+00:00"
+        },
+        {
+            "name": "sumup/sumup-php",
+            "version": "0.1.6",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sumup/sumup-php.git",
+                "reference": "14a45409a2b220397b8c2b715038a1b1b771822e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sumup/sumup-php/zipball/14a45409a2b220397b8c2b715038a1b1b771822e",
+                "reference": "14a45409a2b220397b8c2b715038a1b1b771822e",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "3.95.18",
+                "league/oauth2-client": "^2.9",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^9.6"
+            },
+            "suggest": {
+                "guzzlehttp/guzzle": "Use SumUp\\\\HttpClient\\\\GuzzleClient for a Guzzle-based HTTP client."
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "SumUp\\": "src/"
+                },
+                "classmap": [
+                    "src/Checkouts/Checkouts.php",
+                    "src/Customers/Customers.php",
+                    "src/Members/Members.php",
+                    "src/Memberships/Memberships.php",
+                    "src/Merchants/Merchants.php",
+                    "src/Payouts/Payouts.php",
+                    "src/Readers/Readers.php",
+                    "src/Receipts/Receipts.php",
+                    "src/Roles/Roles.php",
+                    "src/Shared/Shared.php",
+                    "src/Transactions/Transactions.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "SumUp",
+                    "email": "integration@sumup.com",
+                    "homepage": "https://github.com/sumup"
+                }
+            ],
+            "description": "SumUp PHP SDK",
+            "homepage": "https://developer.sumup.com",
+            "keywords": [
+                "checkout",
+                "payments",
+                "sdk",
+                "sumup"
+            ],
+            "support": {
+                "issues": "https://github.com/sumup/sumup-php/issues",
+                "source": "https://github.com/sumup/sumup-php/tree/v0.1.6"
+            },
+            "time": "2026-08-20T09:28:32+00:00"
         },
         {
             "name": "symfony/clock",

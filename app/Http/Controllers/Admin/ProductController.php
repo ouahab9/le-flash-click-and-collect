@@ -202,24 +202,25 @@ class ProductController extends Controller
     }
 
     public function destroy(
-        Product $product
-    ): RedirectResponse {
+    Product $product
+): RedirectResponse {
 
-        if (
-            $product->image &&
-            Storage::disk('public')->exists($product->image)
-        ) {
-            Storage::disk('public')
-                ->delete($product->image);
-        }
+    if (
+        $product->image &&
+        Storage::disk('public')->exists($product->image)
+    ) {
+        Storage::disk('public')->delete($product->image);
+    }
 
-        $product->delete();
+    $product->delete();
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with(
-                'success',
-                'Produit supprimé avec succès.'
-            );
+    return redirect()
+        ->route('admin.products.index')
+        ->with(
+            'success',
+            'Produit supprimé définitivement.'
+        );
+
+
     }
 }

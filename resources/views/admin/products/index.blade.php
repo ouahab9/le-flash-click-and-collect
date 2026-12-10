@@ -1,3 +1,4 @@
+```php
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -42,7 +43,6 @@
             min-height: 100vh;
             display: flex;
         }
-
 
         /* SIDEBAR */
 
@@ -164,7 +164,6 @@
             cursor: pointer;
         }
 
-
         /* MAIN */
 
         .main {
@@ -198,7 +197,6 @@
             padding: 35px 40px 50px;
         }
 
-
         /* ALERT */
 
         .alert {
@@ -220,7 +218,6 @@
             color: #991b1b;
             border: 1px solid #fecaca;
         }
-
 
         /* TOOLBAR */
 
@@ -249,7 +246,6 @@
         .add-button:hover {
             background: #292929;
         }
-
 
         /* PANEL */
 
@@ -298,7 +294,6 @@
         .product-row:last-child {
             border-bottom: 0;
         }
-
 
         /* PRODUCT */
 
@@ -358,7 +353,6 @@
             font-weight: 800;
         }
 
-
         /* STOCK */
 
         .stock-manager {
@@ -414,7 +408,6 @@
             color: #b91c1c;
         }
 
-
         /* STATUS */
 
         .status {
@@ -434,7 +427,6 @@
             background: #f4f4f5;
             color: #71717a;
         }
-
 
         /* ACTIONS */
 
@@ -467,6 +459,13 @@
             background: #fef2f2;
         }
 
+        .action.reactivate {
+            color: #15803d;
+        }
+
+        .action.reactivate:hover {
+            background: #f0fdf4;
+        }
 
         /* EMPTY */
 
@@ -480,7 +479,6 @@
             padding: 18px 22px;
             border-top: 1px solid #eee;
         }
-
 
         /* RESPONSIVE */
 
@@ -555,6 +553,7 @@
             .stock-manager {
                 flex-wrap: wrap;
             }
+
         }
 
     </style>
@@ -563,21 +562,19 @@
 
 <body>
 
-
 <div class="layout">
-
 
     <!-- SIDEBAR -->
 
     <aside class="sidebar">
-
 
         <div class="brand">
 
             <div>
 
                 <div class="brand-logo">
-                    LE FLASH
+                    LE FLASH 
+
                 </div>
 
                 <span class="brand-subtitle">
@@ -588,14 +585,11 @@
 
         </div>
 
-
         <nav class="navigation">
-
 
             <div class="nav-label">
                 Menu
             </div>
-
 
             <a
                 href="{{ route('dashboard') }}"
@@ -605,7 +599,6 @@
                 <span class="nav-text">Dashboard</span>
             </a>
 
-
             <a
                 href="{{ route('admin.orders.index') }}"
                 class="nav-item"
@@ -613,7 +606,6 @@
                 <span class="nav-icon">▣</span>
                 <span class="nav-text">Commandes</span>
             </a>
-
 
             <a
                 href="{{ route('admin.products.index') }}"
@@ -623,7 +615,6 @@
                 <span class="nav-text">Produits</span>
             </a>
 
-
             <a
                 href="{{ route('admin.categories.index') }}"
                 class="nav-item"
@@ -632,14 +623,12 @@
                 <span class="nav-text">Catégories</span>
             </a>
 
-
             <div
                 style="margin-top:28px;"
                 class="nav-label"
             >
                 Gestion
             </div>
-
 
             <a
                 href="{{ route('admin.pickup-slots.index') }}"
@@ -649,15 +638,11 @@
                 <span class="nav-text">Créneaux</span>
             </a>
 
-
         </nav>
-
 
         <div class="sidebar-bottom">
 
-
             <div class="admin-user">
-
 
                 <div class="avatar">
 
@@ -666,7 +651,6 @@
                     ) }}
 
                 </div>
-
 
                 <div class="admin-info">
 
@@ -680,9 +664,7 @@
 
                 </div>
 
-
             </div>
-
 
             <form
                 method="POST"
@@ -700,17 +682,13 @@
 
             </form>
 
-
         </div>
 
-
     </aside>
-
 
     <!-- MAIN -->
 
     <main class="main">
-
 
         <header class="topbar">
 
@@ -728,9 +706,7 @@
 
         </header>
 
-
         <div class="content">
-
 
             @if(session('success'))
 
@@ -740,7 +716,6 @@
 
             @endif
 
-
             @if(session('error'))
 
                 <div class="alert error">
@@ -748,7 +723,6 @@
                 </div>
 
             @endif
-
 
             @if($errors->any())
 
@@ -766,9 +740,7 @@
 
             @endif
 
-
             <div class="toolbar">
-
 
                 <div class="count">
 
@@ -777,7 +749,6 @@
 
                 </div>
 
-
                 <a
                     href="{{ route('admin.products.create') }}"
                     class="add-button"
@@ -785,15 +756,11 @@
                     + Ajouter un produit
                 </a>
 
-
             </div>
-
 
             <div class="panel">
 
-
                 @if($products->count())
-
 
                     <div class="products-head">
 
@@ -806,20 +773,15 @@
 
                     </div>
 
-
                     @foreach($products as $product)
 
-
                         <div class="product-row">
-
 
                             <!-- PRODUIT -->
 
                             <div class="product-info">
 
-
                                 <div class="product-image">
-
 
                                     @if($product->image)
 
@@ -839,34 +801,25 @@
 
                                     @endif
 
-
                                 </div>
 
-
                                 <div style="min-width:0;">
-
 
                                     <div class="product-name">
                                         {{ $product->name }}
                                     </div>
 
-
                                     @if($product->description)
 
                                         <div class="product-description">
-
                                             {{ $product->description }}
-
                                         </div>
 
                                     @endif
 
-
                                 </div>
 
-
                             </div>
-
 
                             <!-- CATÉGORIE -->
 
@@ -876,7 +829,6 @@
                                     ?? 'Sans catégorie' }}
 
                             </div>
-
 
                             <!-- PRIX -->
 
@@ -891,11 +843,9 @@
 
                             </div>
 
-
                             <!-- STOCK RAPIDE -->
 
                             <div class="stock-manager">
-
 
                                 <form
                                     method="POST"
@@ -924,7 +874,6 @@
 
                                 </form>
 
-
                                 <form
                                     method="POST"
                                     action="{{ route(
@@ -952,7 +901,6 @@
 
                                 </form>
 
-
                                 <div
                                     class="
                                         stock-value
@@ -964,11 +912,8 @@
                                         @endif
                                     "
                                 >
-
                                     {{ $product->stock }}
-
                                 </div>
-
 
                                 <form
                                     method="POST"
@@ -997,7 +942,6 @@
 
                                 </form>
 
-
                                 <form
                                     method="POST"
                                     action="{{ route(
@@ -1025,14 +969,11 @@
 
                                 </form>
 
-
                             </div>
-
 
                             <!-- STATUT -->
 
                             <div>
-
 
                                 @if($product->active)
 
@@ -1048,14 +989,11 @@
 
                                 @endif
 
-
                             </div>
-
 
                             <!-- ACTIONS -->
 
                             <div class="actions">
-
 
                                 <a
                                     href="{{ route(
@@ -1067,7 +1005,6 @@
                                     Voir
                                 </a>
 
-
                                 <a
                                     href="{{ route(
                                         'admin.products.edit',
@@ -1078,7 +1015,6 @@
                                     Modifier
                                 </a>
 
-
                                 <form
                                     method="POST"
                                     action="{{ route(
@@ -1087,7 +1023,9 @@
                                     ) }}"
                                     onsubmit="
                                         return confirm(
-                                            'Supprimer définitivement ce produit ?'
+                                            '{{ $product->active
+                                                ? 'Désactiver ce produit ?'
+                                                : 'Réactiver ce produit ?' }}'
                                         );
                                     "
                                 >
@@ -1095,26 +1033,24 @@
                                     @csrf
                                     @method('DELETE')
 
-
                                     <button
                                         type="submit"
-                                        class="action delete"
+                                        class="action {{ $product->active
+                                            ? 'delete'
+                                            : 'reactivate' }}"
                                     >
-                                        Supprimer
+                                        {{ $product->active
+                                            ? 'Désactiver'
+                                            : 'Réactiver' }}
                                     </button>
-
 
                                 </form>
 
-
                             </div>
-
 
                         </div>
 
-
                     @endforeach
-
 
                     @if($products->hasPages())
 
@@ -1126,12 +1062,9 @@
 
                     @endif
 
-
                 @else
 
-
                     <div class="empty-list">
-
 
                         <div
                             style="
@@ -1142,11 +1075,9 @@
                             ◉
                         </div>
 
-
                         <strong>
                             Aucun produit
                         </strong>
-
 
                         <div style="margin-top:5px;">
 
@@ -1154,25 +1085,21 @@
 
                         </div>
 
-
                     </div>
-
 
                 @endif
 
-
             </div>
-
 
         </div>
 
-
     </main>
 
-
 </div>
-
 
 </body>
 
 </html>
+```
+
+

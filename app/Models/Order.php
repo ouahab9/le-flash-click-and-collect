@@ -18,6 +18,8 @@ class Order extends Model
         'customer_name',
         'customer_phone',
         'status',
+        'payment_status',
+        'sumup_checkout_id',
         'pickup_date',
         'pickup_time',
         'total',
