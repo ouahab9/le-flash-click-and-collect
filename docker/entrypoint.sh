@@ -10,4 +10,7 @@ sed -i "s/\*:10000/*:${PORT}/" /etc/apache2/sites-available/000-default.conf
 mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 chown -R www-data:www-data storage bootstrap/cache
 
+# Prépare la base PostgreSQL avant de démarrer le site.
+php artisan migrate --force
+
 exec "$@"
