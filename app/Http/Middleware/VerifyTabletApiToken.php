@@ -10,7 +10,7 @@ class VerifyTabletApiToken
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $expectedToken = (string) config('services.leflash_tablet.token', '');
+        $expectedToken = (string) config('leflash_tablet.token', '');
         $providedToken = (string) $request->bearerToken();
 
         if ($expectedToken === '') {
