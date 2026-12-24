@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\CloudinaryImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -41,39 +41,30 @@ class ProductController extends Controller
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
-
             'image' => [
                 'nullable',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:4096',
             ],
-
             'active' => ['nullable', 'boolean'],
             'age_restricted' => ['nullable', 'boolean'],
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
-
         $validated['active'] = $request->boolean('active');
-
-        $validated['age_restricted'] =
-            $request->boolean('age_restricted');
+        $validated['age_restricted'] = $request->boolean('age_restricted');
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request
-                ->file('image')
-                ->store('products', 'public');
+            $validated['image'] = app(CloudinaryImageService::class)
+                ->upload($request->file('image'));
         }
 
         Product::create($validated);
 
         return redirect()
             ->route('admin.products.index')
-            ->with(
-                'success',
-                'Produit créé avec succès.'
-            );
+            ->with('success', 'Produit créé avec succès.');
     }
 
     public function show(Product $product): View
@@ -105,40 +96,23 @@ class ProductController extends Controller
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
             'stock' => ['required', 'integer', 'min:0'],
-
             'image' => [
                 'nullable',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:4096',
             ],
-
             'active' => ['nullable', 'boolean'],
             'age_restricted' => ['nullable', 'boolean'],
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
-
-        $validated['active'] =
-            $request->boolean('active');
-
-        $validated['age_restricted'] =
-            $request->boolean('age_restricted');
+        $validated['active'] = $request->boolean('active');
+        $validated['age_restricted'] = $request->boolean('age_restricted');
 
         if ($request->hasFile('image')) {
-
-            if (
-                $product->image &&
-                Storage::disk('public')->exists($product->image)
-            ) {
-                Storage::disk('public')
-                    ->delete($product->image);
-            }
-
-            $validated['image'] = $request
-                ->file('image')
-                ->store('products', 'public');
-
+            $validated['image'] = app(CloudinaryImageService::class)
+                ->upload($request->file('image'));
         } else {
             unset($validated['image']);
         }
@@ -147,17 +121,8 @@ class ProductController extends Controller
 
         return redirect()
             ->route('admin.products.index')
-            ->with(
-                'success',
-                'Produit modifié avec succès.'
-            );
+            ->with('success', 'Produit modifié avec succès.');
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | MODIFICATION RAPIDE DU STOCK
-    |--------------------------------------------------------------------------
-    */
 
     public function updateStock(
         Request $request,
@@ -173,19 +138,7 @@ class ProductController extends Controller
 
         $change = (int) $validated['change'];
 
-        /*
-        |--------------------------------------------------------------------------
-        | CALCUL DU NOUVEAU STOCK
-        |--------------------------------------------------------------------------
-        |
-        | max(0, ...) empêche le stock de devenir négatif.
-        |
-        */
-
-        $newStock = max(
-            0,
-            $product->stock + $change
-        );
+        $newStock = max(0, $product->stock + $change);
 
         $product->update([
             'stock' => $newStock,
@@ -193,34 +146,18 @@ class ProductController extends Controller
 
         return back()->with(
             'success',
-            'Stock de "'.
-            $product->name.
-            '" mis à jour : '.
-            $newStock.
-            ' unité(s).'
+            'Stock de "' . $product->name .
+            '" mis à jour : ' . $newStock . ' unité(s).'
         );
     }
 
-    public function destroy(
-    Product $product
-): RedirectResponse {
+    public function destroy(Product $product): RedirectResponse
+    {
+        // On ne supprime pas l'image distante de Cloudinary.
+        $product->delete();
 
-    if (
-        $product->image &&
-        Storage::disk('public')->exists($product->image)
-    ) {
-        Storage::disk('public')->delete($product->image);
-    }
-
-    $product->delete();
-
-    return redirect()
-        ->route('admin.products.index')
-        ->with(
-            'success',
-            'Produit supprimé définitivement.'
-        );
-
-
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produit supprimé définitivement.');
     }
 }

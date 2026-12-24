@@ -781,27 +781,28 @@
 
                             <div class="product-info">
 
-                                <div class="product-image">
+                                
+                        <div class="product-image">
 
-                                    @if($product->image)
+                           @if($product->image)
 
-                                        <img
-                                            src="{{ asset(
-                                                'storage/' .
-                                                $product->image
-                                            ) }}"
-                                            alt="{{ $product->name }}"
-                                        >
+                            <img
+            src="{{ str_starts_with($product->image, 'http')
+                ? $product->image
+                : asset('storage/' . $product->image) }}"
+            alt="{{ $product->name }}"
+        >
 
-                                    @else
+                             @else
 
-                                        <span class="product-placeholder">
-                                            ◉
-                                        </span>
+        <span class="product-placeholder">
+            ◉
+        </span>
 
-                                    @endif
+                              @endif
 
-                                </div>
+                               </div>
+
 
                                 <div style="min-width:0;">
 

@@ -39,4 +39,10 @@ return [
         'api_key' => env('SUMUP_API_KEY'),
         'merchant_code' => env('SUMUP_MERCHANT_CODE'),
     ],
+
+        'cloudinary' => [
+        'cloud_name' => env('CLOUDINARY_CLOUD_NAME'),
+        'api_key' => env('CLOUDINARY_API_KEY'),
+        'api_secret' => env('CLOUDINARY_API_SECRET'),
+    ],
 ];

@@ -505,7 +505,6 @@
 
     </aside>
 
-
     <main class="main">
 
         <header class="topbar">
@@ -520,7 +519,6 @@
             </div>
         </header>
 
-
         <div class="content">
 
             <a
@@ -529,7 +527,6 @@
             >
                 ← Retour aux produits
             </a>
-
 
             <div class="grid">
 
@@ -540,7 +537,9 @@
                         @if($product->image)
 
                             <img
-                                src="{{ asset('storage/' . $product->image) }}"
+                                src="{{ str_starts_with($product->image, 'http')
+                                    ? $product->image
+                                    : asset('storage/' . $product->image) }}"
                                 alt="{{ $product->name }}"
                             >
 
@@ -556,7 +555,6 @@
 
                 </div>
 
-
                 <div class="card">
 
                     <div class="card-body">
@@ -569,7 +567,6 @@
                             Produit #{{ $product->id }}
                             · {{ $product->slug }}
                         </div>
-
 
                         <div class="badges">
 
@@ -587,7 +584,6 @@
 
                             @endif
 
-
                             @if($product->age_restricted)
 
                                 <span class="badge age">
@@ -597,7 +593,6 @@
                             @endif
 
                         </div>
-
 
                         <div class="section">
 
@@ -610,7 +605,6 @@
                             </div>
 
                         </div>
-
 
                         <div class="section">
 
@@ -632,7 +626,6 @@
 
                                 </div>
 
-
                                 <div class="info">
 
                                     <div class="info-label">
@@ -649,7 +642,6 @@
 
                         </div>
 
-
                         <div class="section">
 
                             <div class="section-title">
@@ -661,7 +653,6 @@
                             </div>
 
                         </div>
-
 
                         <div class="actions">
 
@@ -675,14 +666,12 @@
                                 Modifier
                             </a>
 
-
                             <a
                                 href="{{ route('admin.products.index') }}"
                                 class="button back-btn"
                             >
                                 Retour
                             </a>
-
 
                             <form
                                 method="POST"
@@ -724,3 +713,4 @@
 </body>
 
 </html>
+```

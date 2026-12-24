@@ -2,20 +2,14 @@
 <html lang="fr">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Le Flash — Click & Collect</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -41,11 +35,7 @@
             font: inherit;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | HEADER
-        |--------------------------------------------------------------------------
-        */
+        /* HEADER */
 
         .header {
             background: #111;
@@ -149,11 +139,7 @@
             font-weight: 900;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | CONTAINER
-        |--------------------------------------------------------------------------
-        */
+        /* CONTAINER */
 
         .container {
             max-width: 1250px;
@@ -161,11 +147,7 @@
             padding: 35px 24px 70px;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | MESSAGES
-        |--------------------------------------------------------------------------
-        */
+        /* MESSAGES */
 
         .message {
             padding: 14px 16px;
@@ -187,11 +169,7 @@
             border: 1px solid #fecaca;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | HERO
-        |--------------------------------------------------------------------------
-        */
+        /* HERO */
 
         .hero {
             background: #111;
@@ -249,11 +227,7 @@
             font-size: 14px;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | SEARCH / FILTERS
-        |--------------------------------------------------------------------------
-        */
+        /* SEARCH / FILTERS */
 
         .catalog-tools {
             background: white;
@@ -338,11 +312,7 @@
             color: white;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | SECTION
-        |--------------------------------------------------------------------------
-        */
+        /* SECTION */
 
         .section-header {
             display: flex;
@@ -365,18 +335,11 @@
             margin-top: 4px;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | PRODUCTS
-        |--------------------------------------------------------------------------
-        */
+        /* PRODUCTS */
 
         .products {
             display: grid;
-            grid-template-columns: repeat(
-                4,
-                minmax(0, 1fr)
-            );
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
         }
 
@@ -388,28 +351,20 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            transition:
-                transform .18s,
-                box-shadow .18s,
-                border-color .18s;
+            transition: transform .18s, box-shadow .18s, border-color .18s;
         }
 
         .product:hover {
             transform: translateY(-3px);
             border-color: #d4d4d8;
-            box-shadow: 0 10px 30px
-                rgba(0, 0, 0, .07);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .07);
         }
 
         .product.hidden {
             display: none;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | IMAGE
-        |--------------------------------------------------------------------------
-        */
+        /* IMAGE */
 
         .product-image {
             height: 210px;
@@ -437,11 +392,7 @@
             opacity: .45;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | BADGES
-        |--------------------------------------------------------------------------
-        */
+        /* BADGES */
 
         .badges {
             position: absolute;
@@ -462,8 +413,7 @@
             border-radius: 999px;
             font-size: 9px;
             font-weight: 900;
-            box-shadow: 0 2px 6px
-                rgba(0, 0, 0, .12);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
         }
 
         .badge-age {
@@ -477,11 +427,7 @@
             color: #c2410c;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | PRODUCT CONTENT
-        |--------------------------------------------------------------------------
-        */
+        /* PRODUCT CONTENT */
 
         .product-content {
             padding: 17px;
@@ -525,11 +471,7 @@
             font-weight: 700;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | STOCK
-        |--------------------------------------------------------------------------
-        */
+        /* STOCK */
 
         .stock {
             margin-top: 13px;
@@ -556,11 +498,7 @@
             background: #f97316;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | PRICE / ADD
-        |--------------------------------------------------------------------------
-        */
+        /* PRICE / ADD */
 
         .product-bottom {
             display: flex;
@@ -599,11 +537,7 @@
             background: #f97316;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | EMPTY SEARCH
-        |--------------------------------------------------------------------------
-        */
+        /* EMPTY SEARCH */
 
         .empty {
             grid-column: 1 / -1;
@@ -629,39 +563,23 @@
             display: block;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | MOBILE CART
-        |--------------------------------------------------------------------------
-        */
+        /* MOBILE CART */
 
         .mobile-cart {
             display: none;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | RESPONSIVE
-        |--------------------------------------------------------------------------
-        */
+        /* RESPONSIVE */
 
         @media (max-width: 1050px) {
-
             .products {
-                grid-template-columns: repeat(
-                    3,
-                    minmax(0, 1fr)
-                );
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 800px) {
-
             .products {
-                grid-template-columns: repeat(
-                    2,
-                    minmax(0, 1fr)
-                );
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .hero {
@@ -674,7 +592,6 @@
         }
 
         @media (max-width: 650px) {
-
             body {
                 padding-bottom: 75px;
             }
@@ -785,8 +702,7 @@
                 justify-content: space-between;
                 gap: 15px;
                 padding: 0 18px;
-                box-shadow: 0 8px 30px
-                    rgba(0, 0, 0, .25);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
                 font-size: 12px;
                 font-weight: 900;
             }
@@ -806,7 +722,6 @@
         }
 
         @media (max-width: 430px) {
-
             .products {
                 grid-template-columns: 1fr;
             }
@@ -823,39 +738,29 @@
                 content: "Suivi";
             }
         }
-
     </style>
-
 </head>
 
 <body>
 
-
 @php
-
     $cart = session('cart', []);
 
     $cartQuantity = collect($cart)
         ->sum('quantity');
-
 @endphp
-
 
 <header class="header">
 
     <div class="header-inner">
 
-        <a
-            href="{{ route('catalog.index') }}"
-            class="brand"
-        >
+        <a href="{{ route('catalog.index') }}" class="brand">
 
             <div class="brand-mark">
                 F
             </div>
 
             <div>
-
                 <div class="logo">
                     LE FLASH
                 </div>
@@ -863,45 +768,28 @@
                 <div class="subtitle">
                     Votre bureau de tabac — Click & Collect
                 </div>
-
             </div>
 
         </a>
 
-
         <div class="header-actions">
 
-            <a
-                href="{{ route('tracking.index') }}"
-                class="header-button tracking"
-            >
-
-                <span>
-                    📦
-                </span>
+            <a href="{{ route('tracking.index') }}" class="header-button tracking">
+                <span>📦</span>
 
                 <span class="tracking-text">
                     Suivre ma commande
                 </span>
-
             </a>
 
-
-            <a
-                href="{{ route('cart.index') }}"
-                class="header-button cart"
-            >
-
+            <a href="{{ route('cart.index') }}" class="header-button cart">
                 🛒 Mon panier
 
                 @if($cartQuantity > 0)
-
                     <span class="cart-count">
                         {{ $cartQuantity }}
                     </span>
-
                 @endif
-
             </a>
 
         </div>
@@ -910,44 +798,29 @@
 
 </header>
 
-
 <main class="container">
 
-
     @if(session('success'))
-
         <div class="message success">
             {{ session('success') }}
         </div>
-
     @endif
 
-
     @if(session('error'))
-
         <div class="message error">
             {{ session('error') }}
         </div>
-
     @endif
 
-
     @if($errors->any())
-
         <div class="message error">
-
             @foreach($errors->all() as $error)
-
                 <div>
                     {{ $error }}
                 </div>
-
             @endforeach
-
         </div>
-
     @endif
-
 
     <!-- HERO -->
 
@@ -974,7 +847,6 @@
 
     </section>
 
-
     <!-- RECHERCHE / FILTRES -->
 
     <section class="catalog-tools">
@@ -997,17 +869,11 @@
 
             </div>
 
-
-            <div
-                id="result-count"
-                class="result-count"
-            >
-                {{ $products->count() }}
-                produit(s)
+            <div id="result-count" class="result-count">
+                {{ $products->count() }} produit(s)
             </div>
 
         </div>
-
 
         <div class="categories">
 
@@ -1019,7 +885,6 @@
                 Tous
             </button>
 
-
             @foreach($categories as $category)
 
                 <button
@@ -1027,13 +892,11 @@
                     class="category-button"
                     data-category="{{ $category->id }}"
                 >
-
                     @if($category->icon)
                         {{ $category->icon }}
                     @endif
 
                     {{ $category->name }}
-
                 </button>
 
             @endforeach
@@ -1041,7 +904,6 @@
         </div>
 
     </section>
-
 
     <!-- PRODUITS -->
 
@@ -1061,54 +923,36 @@
 
     </div>
 
-
-    <div
-        id="products-grid"
-        class="products"
-    >
+    <div id="products-grid" class="products">
 
         @forelse($products as $product)
 
-
             <article
                 class="product"
-                data-name="{{ mb_strtolower(
-                    $product->name
-                ) }}"
-                data-description="{{ mb_strtolower(
-                    $product->description ?? ''
-                ) }}"
+                data-name="{{ mb_strtolower($product->name) }}"
+                data-description="{{ mb_strtolower($product->description ?? '') }}"
                 data-category="{{ $product->category_id ?? '' }}"
             >
-
 
                 <!-- BADGES -->
 
                 <div class="badges">
 
                     <div>
-
                         @if($product->stock <= 5)
-
                             <span class="badge badge-low">
                                 Plus que {{ $product->stock }}
                             </span>
-
                         @endif
-
                     </div>
 
-
                     @if($product->age_restricted)
-
                         <span class="badge badge-age">
                             🔞 18+
                         </span>
-
                     @endif
 
                 </div>
-
 
                 <!-- IMAGE -->
 
@@ -1117,10 +961,9 @@
                     @if($product->image)
 
                         <img
-                            src="{{ asset(
-                                'storage/' .
-                                $product->image
-                            ) }}"
+                            src="{{ str_starts_with($product->image, 'http')
+                                ? $product->image
+                                : asset('storage/' . $product->image) }}"
                             alt="{{ $product->name }}"
                             loading="lazy"
                         >
@@ -1135,103 +978,59 @@
 
                 </div>
 
-
                 <!-- CONTENT -->
 
                 <div class="product-content">
 
-
                     <div class="category-name">
-
-                        {{ $product->category?->name
-                            ?? 'Sans catégorie' }}
-
+                        {{ $product->category?->name ?? 'Sans catégorie' }}
                     </div>
-
 
                     <h3>
                         {{ $product->name }}
                     </h3>
 
-
                     <p class="description">
-
-                        {{ $product->description
-                            ?: 'Produit disponible en Click & Collect.' }}
-
+                        {{ $product->description ?: 'Produit disponible en Click & Collect.' }}
                     </p>
-
 
                     @if($product->age_restricted)
 
                         <div class="age-warning">
-
                             🔞 Réservé aux personnes majeures.
                             Une pièce d'identité pourra être
                             demandée lors du retrait.
-
                         </div>
 
                     @endif
 
-
-                    <div
-                        class="
-                            stock
-                            {{ $product->stock <= 5 ? 'low' : '' }}
-                        "
-                    >
+                    <div class="stock {{ $product->stock <= 5 ? 'low' : '' }}">
 
                         <span class="stock-dot"></span>
 
                         @if($product->stock <= 5)
-
-                            Plus que
-                            {{ $product->stock }}
-                            en stock
-
+                            Plus que {{ $product->stock }} en stock
                         @else
-
                             Disponible
-
                         @endif
 
                     </div>
 
-
                     <div class="product-bottom">
 
                         <span class="price">
-
-                            {{ number_format(
-                                $product->price,
-                                2,
-                                ',',
-                                ' '
-                            ) }} €
-
+                            {{ number_format($product->price, 2, ',', ' ') }} €
                         </span>
-
 
                         <form
                             method="POST"
-                            action="{{ route(
-                                'cart.add',
-                                [
-                                    'product' =>
-                                        $product
-                                ]
-                            ) }}"
+                            action="{{ route('cart.add', ['product' => $product]) }}"
                             class="add-form"
                         >
 
                             @csrf
 
-
-                            <button
-                                type="submit"
-                                class="add"
-                            >
+                            <button type="submit" class="add">
                                 + Ajouter
                             </button>
 
@@ -1239,15 +1038,11 @@
 
                     </div>
 
-
                 </div>
-
 
             </article>
 
-
         @empty
-
 
             <div class="empty">
 
@@ -1265,16 +1060,11 @@
 
             </div>
 
-
         @endforelse
 
     </div>
 
-
-    <div
-        id="empty-search"
-        class="empty-search"
-    >
+    <div id="empty-search" class="empty-search">
 
         <div style="font-size:38px;">
             🔎
@@ -1290,16 +1080,11 @@
 
     </div>
 
-
 </main>
-
 
 <!-- PANIER MOBILE -->
 
-<a
-    href="{{ route('cart.index') }}"
-    class="mobile-cart"
->
+<a href="{{ route('cart.index') }}" class="mobile-cart">
 
     <span>
         🛒 Voir mon panier
@@ -1311,209 +1096,125 @@
 
 </a>
 
-
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
 
-    document.addEventListener(
-        'DOMContentLoaded',
-        function () {
+        const searchInput =
+            document.getElementById('product-search');
 
-            const searchInput =
-                document.getElementById(
-                    'product-search'
-                );
+        const products =
+            Array.from(document.querySelectorAll('.product'));
 
-            const products =
-                Array.from(
-                    document.querySelectorAll(
-                        '.product'
-                    )
-                );
+        const categoryButtons =
+            Array.from(document.querySelectorAll('.category-button'));
 
-            const categoryButtons =
-                Array.from(
-                    document.querySelectorAll(
-                        '.category-button'
-                    )
-                );
+        const resultCount =
+            document.getElementById('result-count');
 
-            const resultCount =
-                document.getElementById(
-                    'result-count'
-                );
+        const emptySearch =
+            document.getElementById('empty-search');
 
-            const emptySearch =
-                document.getElementById(
-                    'empty-search'
-                );
+        let activeCategory = 'all';
 
+        /*
+        |--------------------------------------------------------------------------
+        | NORMALISER LE TEXTE
+        |--------------------------------------------------------------------------
+        */
 
-            let activeCategory =
-                'all';
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | NORMALISER LE TEXTE
-            |--------------------------------------------------------------------------
-            */
-
-            function normalizeText(text) {
-
-                return text
-                    .toLowerCase()
-                    .normalize('NFD')
-                    .replace(
-                        /[\u0300-\u036f]/g,
-                        ''
-                    )
-                    .trim();
-            }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | FILTRER
-            |--------------------------------------------------------------------------
-            */
-
-            function filterProducts() {
-
-                const search =
-                    normalizeText(
-                        searchInput.value
-                    );
-
-
-                let visibleCount = 0;
-
-
-                products.forEach(
-                    function (product) {
-
-                        const name =
-                            normalizeText(
-                                product.dataset.name
-                                || ''
-                            );
-
-                        const description =
-                            normalizeText(
-                                product.dataset.description
-                                || ''
-                            );
-
-                        const category =
-                            product.dataset.category;
-
-
-                        const matchesSearch =
-                            search === ''
-                            ||
-                            name.includes(search)
-                            ||
-                            description.includes(search);
-
-
-                        const matchesCategory =
-                            activeCategory === 'all'
-                            ||
-                            category === activeCategory;
-
-
-                        const visible =
-                            matchesSearch
-                            &&
-                            matchesCategory;
-
-
-                        product.classList.toggle(
-                            'hidden',
-                            !visible
-                        );
-
-
-                        if (visible) {
-                            visibleCount++;
-                        }
-
-                    }
-                );
-
-
-                resultCount.textContent =
-                    visibleCount +
-                    ' produit(s)';
-
-
-                emptySearch.classList.toggle(
-                    'visible',
-                    visibleCount === 0
-                    &&
-                    products.length > 0
-                );
-            }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | RECHERCHE
-            |--------------------------------------------------------------------------
-            */
-
-            searchInput.addEventListener(
-                'input',
-                filterProducts
-            );
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | CATÉGORIES
-            |--------------------------------------------------------------------------
-            */
-
-            categoryButtons.forEach(
-                function (button) {
-
-                    button.addEventListener(
-                        'click',
-                        function () {
-
-                            activeCategory =
-                                button.dataset.category;
-
-
-                            categoryButtons.forEach(
-                                function (item) {
-
-                                    item.classList.remove(
-                                        'active'
-                                    );
-
-                                }
-                            );
-
-
-                            button.classList.add(
-                                'active'
-                            );
-
-
-                            filterProducts();
-
-                        }
-                    );
-
-                }
-            );
-
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
         }
-    );
 
+        /*
+        |--------------------------------------------------------------------------
+        | FILTRER
+        |--------------------------------------------------------------------------
+        */
+
+        function filterProducts() {
+
+            const search = normalizeText(searchInput.value);
+
+            let visibleCount = 0;
+
+            products.forEach(function (product) {
+
+                const name =
+                    normalizeText(product.dataset.name || '');
+
+                const description =
+                    normalizeText(product.dataset.description || '');
+
+                const category = product.dataset.category;
+
+                const matchesSearch =
+                    search === '' ||
+                    name.includes(search) ||
+                    description.includes(search);
+
+                const matchesCategory =
+                    activeCategory === 'all' ||
+                    category === activeCategory;
+
+                const visible =
+                    matchesSearch && matchesCategory;
+
+                product.classList.toggle('hidden', !visible);
+
+                if (visible) {
+                    visibleCount++;
+                }
+
+            });
+
+            resultCount.textContent =
+                visibleCount + ' produit(s)';
+
+            emptySearch.classList.toggle(
+                'visible',
+                visibleCount === 0 && products.length > 0
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | RECHERCHE
+        |--------------------------------------------------------------------------
+        */
+
+        searchInput.addEventListener('input', filterProducts);
+
+        /*
+        |--------------------------------------------------------------------------
+        | CATÉGORIES
+        |--------------------------------------------------------------------------
+        */
+
+        categoryButtons.forEach(function (button) {
+
+            button.addEventListener('click', function () {
+
+                activeCategory = button.dataset.category;
+
+                categoryButtons.forEach(function (item) {
+                    item.classList.remove('active');
+                });
+
+                button.classList.add('active');
+
+                filterProducts();
+
+            });
+
+        });
+
+    });
 </script>
 
-
 </body>
-
 </html>

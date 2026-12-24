@@ -459,7 +459,9 @@
                 <span class="nav-text">Catégories</span>
             </a>
 
-            <div style="margin-top:28px;" class="nav-label">Gestion</div>
+            <div style="margin-top:28px;" class="nav-label">
+                Gestion
+            </div>
 
             <a href="{{ route('admin.pickup-slots.index') }}" class="nav-item">
                 <span class="nav-icon">◷</span>
@@ -471,6 +473,7 @@
         <div class="sidebar-bottom">
 
             <div class="admin-user">
+
                 <div class="avatar">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
@@ -484,6 +487,7 @@
                         Administrateur
                     </div>
                 </div>
+
             </div>
 
             <form method="POST" action="{{ route('logout') }}">
@@ -497,7 +501,6 @@
         </div>
 
     </aside>
-
 
     <main class="main">
 
@@ -513,13 +516,11 @@
             </div>
         </header>
 
-
         <div class="content">
 
             <a href="{{ route('admin.products.index') }}" class="back">
                 ← Retour aux produits
             </a>
-
 
             @if($errors->any())
 
@@ -543,7 +544,6 @@
 
             @endif
 
-
             <div class="card">
 
                 <h2 class="product-title">
@@ -554,8 +554,8 @@
                     Produit #{{ $product->id }}
                 </div>
 
-
                 <form
+                    id="update-product-form"
                     method="POST"
                     action="{{ route('admin.products.update', ['product' => $product->id]) }}"
                     enctype="multipart/form-data"
@@ -563,7 +563,6 @@
 
                     @csrf
                     @method('PUT')
-
 
                     <div class="form-grid">
 
@@ -586,7 +585,6 @@
                             @enderror
 
                         </div>
-
 
                         <div class="field">
 
@@ -627,7 +625,6 @@
 
                         </div>
 
-
                         <div class="field">
 
                             <label for="price">
@@ -650,7 +647,6 @@
 
                         </div>
 
-
                         <div class="field">
 
                             <label for="stock">
@@ -671,7 +667,6 @@
                             @enderror
 
                         </div>
-
 
                         <div class="field">
 
@@ -695,7 +690,6 @@
                                 <div class="error">{{ $message }}</div>
                             @enderror
 
-
                             @if($product->image)
 
                                 <div
@@ -707,13 +701,14 @@
                                     </div>
 
                                     <img
-                                        src="{{ asset('storage/' . $product->image) }}"
+                                        src="{{ str_starts_with($product->image, 'http')
+                                            ? $product->image
+                                            : asset('storage/' . $product->image) }}"
                                         alt="{{ $product->name }}"
                                     >
                                 </div>
 
                             @endif
-
 
                             <div
                                 id="new-image-preview"
@@ -732,7 +727,6 @@
 
                         </div>
 
-
                         <div class="field full">
 
                             <label for="description">
@@ -749,7 +743,6 @@
                             @enderror
 
                         </div>
-
 
                         <div class="field full">
 
@@ -769,7 +762,6 @@
 
                                     Produit actif
                                 </label>
-
 
                                 <label class="checkbox">
                                     <input
@@ -793,7 +785,6 @@
 
                     </div>
 
-
                     <div class="form-actions">
 
                         <div class="left-actions">
@@ -811,7 +802,6 @@
 
                         </div>
 
-
                         <div class="right-actions">
 
                             <a
@@ -823,6 +813,7 @@
 
                             <button
                                 type="submit"
+                                form="update-product-form"
                                 class="button save"
                             >
                                 Enregistrer les modifications
@@ -833,7 +824,6 @@
                     </div>
 
                 </form>
-
 
                 <form
                     id="delete-product-form"
@@ -856,7 +846,6 @@
 
 </div>
 
-
 <script>
     function previewImage(event) {
         const input = event.target;
@@ -877,3 +866,4 @@
 </body>
 
 </html>
+```
