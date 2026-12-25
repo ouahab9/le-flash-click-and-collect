@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class FlashSeeder extends Seeder
 {
@@ -181,7 +182,7 @@ class FlashSeeder extends Seeder
         foreach ($geekVapeFlavours as $flavour) {
             $addVapeProduct(
                 'Geek Vape rechargeable - '.$flavour,
-                'geek-vape-pack-'.\Illuminate\Support\Str::slug($flavour),
+                'geek-vape-pack-'.Str::slug($flavour),
                 'Pack rechargeable Geek Vape, saveur '.$flavour.'. Recharge associee : 20 mg/ml.',
                 18.90,
                 'https://klops.fr/24391-super_large/kit-force-geekvape-pod-3200mah-80w-polyvalent-mtl-rdl-dl.jpg'
@@ -199,7 +200,7 @@ class FlashSeeder extends Seeder
         foreach ($jnrTwentyMgFlavours as $flavour) {
             $addVapeProduct(
                 'JNR rechargeable 20 mg/ml - '.$flavour,
-                'jnr-pack-20mg-'.\Illuminate\Support\Str::slug($flavour),
+                'jnr-pack-20mg-'.Str::slug($flavour),
                 'Pack rechargeable JNR, saveur '.$flavour.'. Recharge associee : 20 mg/ml.',
                 19.90,
                 'https://cdn.jnr-vape.net/2026/03/JNR-FALCON-X-18000-puffs.jpg'
@@ -207,7 +208,7 @@ class FlashSeeder extends Seeder
 
             $addVapeProduct(
                 'Recharge JNR 20 mg/ml - '.$flavour,
-                'recharge-jnr-20mg-'.\Illuminate\Support\Str::slug($flavour),
+                'recharge-jnr-20mg-'.Str::slug($flavour),
                 'Recharge JNR 20 mg/ml, saveur '.$flavour.'.',
                 5.00,
                 'https://www.promoliquide.fr/modules/ph_simpleblog/featured/73.png'
@@ -223,7 +224,7 @@ class FlashSeeder extends Seeder
         foreach ($jnrTenMgFlavours as $flavour) {
             $addVapeProduct(
                 'JNR rechargeable 10 mg/ml - '.$flavour,
-                'jnr-pack-10mg-'.\Illuminate\Support\Str::slug($flavour),
+                'jnr-pack-10mg-'.Str::slug($flavour),
                 'Pack rechargeable JNR, saveur '.$flavour.'. Recharge associee : 10 mg/ml.',
                 19.90,
                 'https://cdn.jnr-vape.net/2026/03/JNR-FALCON-X-18000-puffs.jpg'
@@ -231,7 +232,7 @@ class FlashSeeder extends Seeder
 
             $addVapeProduct(
                 'Recharge JNR 10 mg/ml - '.$flavour,
-                'recharge-jnr-10mg-'.\Illuminate\Support\Str::slug($flavour),
+                'recharge-jnr-10mg-'.Str::slug($flavour),
                 'Recharge JNR 10 mg/ml, saveur '.$flavour.'.',
                 5.00,
                 'https://www.promoliquide.fr/modules/ph_simpleblog/featured/73.png'
