@@ -11,7 +11,15 @@ class VapeCatalogSeeder extends Seeder
 {
     public function run(): void
     {
-        $category = Category::where('slug', 'tabac')->firstOrFail();
+        $category = Category::firstOrCreate(
+            ['slug' => 'tabac'],
+            [
+                'name' => 'Tabac',
+                'description' => 'Produits du tabac disponibles au Flash.',
+                'icon' => '🚬',
+                'active' => true,
+            ]
+        );
 
         $items = [];
 
