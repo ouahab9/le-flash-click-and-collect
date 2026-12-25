@@ -5,7 +5,7 @@ namespace App\\Http\\Controllers\\Api;
 use App\\Http\\Controllers\\Controller;
 use App\\Models\\Category;
 use App\\Models\\Product;
-use Illuminate\\Http\\JsonResponse;
+use Illuminate\\Http\\JsonResponse;\nuse Illuminate\\Http\\Request;
 
 class TabletCatalogApiController extends Controller
 {
