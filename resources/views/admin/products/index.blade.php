@@ -480,6 +480,33 @@
             border-top: 1px solid #eee;
         }
 
+        /* PAGINATION : garder les flèches à une taille normale */
+        .pagination nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pagination svg {
+            width: 18px !important;
+            height: 18px !important;
+            max-width: 18px;
+            max-height: 18px;
+        }
+
+        .pagination a,
+        .pagination span {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         /* RESPONSIVE */
 
         @media (max-width: 1200px) {
