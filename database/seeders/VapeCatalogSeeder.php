@@ -164,5 +164,49 @@ class VapeCatalogSeeder extends Seeder
         foreach ($legacyImages as $slug => $image) {
             Product::where('slug', $slug)->update(['image' => $image]);
         }
+
+        // Photos des références OCB et Rizla+ déjà présentes dans le catalogue.
+        // Recherche par nom ou slug pour ne modifier ni le prix ni le stock.
+        $paperProductImages = [
+            [
+                'names' => ['Feuille OCB Slim Virgin'],
+                'slugs' => ['feuille-ocb-slim-virgin'],
+                'image' => 'https://plantesafumer.com/cdn/shop/files/ocbsflimetfiltres.jpg?v=1741005253',
+            ],
+            [
+                'names' => ['Feuilles slim à rouler OCB', 'Feuilles-slim-a-rouler-ocb'],
+                'slugs' => ['feuilles-slim-a-rouler-ocb'],
+                'image' => 'https://www.pw-distribution.fr/oscthumb.php?f=jpg&h=&hash=2a147f12158132d057abd4e2f7a128e0&q=95&src=oZ7U2OPOlOXY4M7pmNXpztDS6d3X29Hh3d_Y06HX4N3mzdTV4pvS48rM1-Kbz9vezt7b0dyjypLk3uHV29uS1dGZ3OLS0p_f3s7j0trfmNrY39vKn-ehmaOZlqDZ3NA.&w=',
+            ],
+            [
+                'names' => ['Filtre en stick OCB noir', 'Filtre en stick OCB Noir'],
+                'slugs' => ['filtre-en-stick-ocb-noir'],
+                'image' => 'https://folium-boutique.fr/4505-large_default/filtres-ocb-extra-slim-en-stick-x-120.jpg',
+            ],
+            [
+                'names' => ['Filtre en stick RizLa+', 'Filtre en stick Rizla+'],
+                'slugs' => ['filtre-en-stick-rizla'],
+                'image' => 'https://estanclick.es/tienda/3342-thickbox_default/filtros-rizla-ultra-slim-poppatips-57mm-cajita-de-120-filtros.jpg',
+            ],
+            [
+                'names' => ['OCB Regular Double'],
+                'slugs' => ['ocb-regular-double'],
+                'image' => 'https://cdn1.smkg.fr/images/extra-images/pack-decouverte-feuille-a-rouler-ocb-regular-52876.jpg',
+            ],
+            [
+                'names' => ['OCB Virgin Regular Double'],
+                'slugs' => ['ocb-virgin-regular-double'],
+                'image' => 'https://www.tonton-smoke.fr/wp-content/uploads/2026/09/ocb-double-virgin-600x600.png',
+            ],
+        ];
+
+        foreach ($paperProductImages as $paperProduct) {
+            Product::query()
+                ->where(function ($query) use ($paperProduct): void {
+                    $query->whereIn('name', $paperProduct['names'])
+                        ->orWhereIn('slug', $paperProduct['slugs']);
+                })
+                ->update(['image' => $paperProduct['image']]);
+        }
     }
 }
