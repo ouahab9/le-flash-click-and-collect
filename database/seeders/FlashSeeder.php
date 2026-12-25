@@ -147,6 +147,94 @@ class FlashSeeder extends Seeder
             ],
         ];
 
+        /*
+        |--------------------------------------------------------------------------
+        | Packs rechargeables et recharges
+        |--------------------------------------------------------------------------
+        */
+
+        $vapeProducts = [];
+
+        $addVapeProduct = function (string $name, string $slug, string $description, float $price) use (&$vapeProducts, $tabac): void {
+            $vapeProducts[] = [
+                'category_id' => $tabac->id,
+                'name' => $name,
+                'slug' => $slug,
+                'description' => $description,
+                'price' => $price,
+                'stock' => 10,
+                'image' => null,
+                'active' => true,
+                'age_restricted' => true,
+            ];
+        };
+
+        $geekVapeFlavours = [
+            'Pasteque glacee',
+            'Myrtille framboise',
+            'Citron myrtille acidule',
+            'Ananas glace',
+            'Raisin citron vert',
+            'Fraise cerise grenade',
+        ];
+
+        foreach ($geekVapeFlavours as $flavour) {
+            $addVapeProduct(
+                'Geek Vape rechargeable - '.$flavour,
+                'geek-vape-pack-'.\Illuminate\Support\Str::slug($flavour),
+                'Pack rechargeable Geek Vape, saveur '.$flavour.'. Recharge associee : 20 mg/ml.',
+                18.90
+            );
+        }
+
+        $jnrTwentyMgFlavours = [
+            'Blueberry Pomegranate Ice',
+            'Luv 66',
+            'Blueberry Sour Raspberry',
+            'Black Dragon Ice',
+            'Watermelon Ice',
+        ];
+
+        foreach ($jnrTwentyMgFlavours as $flavour) {
+            $addVapeProduct(
+                'JNR rechargeable 20 mg/ml - '.$flavour,
+                'jnr-pack-20mg-'.\Illuminate\Support\Str::slug($flavour),
+                'Pack rechargeable JNR, saveur '.$flavour.'. Recharge associee : 20 mg/ml.',
+                19.90
+            );
+
+            $addVapeProduct(
+                'Recharge JNR 20 mg/ml - '.$flavour,
+                'recharge-jnr-20mg-'.\Illuminate\Support\Str::slug($flavour),
+                'Recharge JNR 20 mg/ml, saveur '.$flavour.'.',
+                5.00
+            );
+        }
+
+        $jnrTenMgFlavours = [
+            'Mixed Berries',
+            'Peach Berry',
+            'Mango Passion Fruit',
+        ];
+
+        foreach ($jnrTenMgFlavours as $flavour) {
+            $addVapeProduct(
+                'JNR rechargeable 10 mg/ml - '.$flavour,
+                'jnr-pack-10mg-'.\Illuminate\Support\Str::slug($flavour),
+                'Pack rechargeable JNR, saveur '.$flavour.'. Recharge associee : 10 mg/ml.',
+                19.90
+            );
+
+            $addVapeProduct(
+                'Recharge JNR 10 mg/ml - '.$flavour,
+                'recharge-jnr-10mg-'.\Illuminate\Support\Str::slug($flavour),
+                'Recharge JNR 10 mg/ml, saveur '.$flavour.'.',
+                5.00
+            );
+        }
+
+        $products = array_merge($products, $vapeProducts);
+
         foreach ($products as $productData) {
             Product::updateOrCreate(
                 ['slug' => $productData['slug']],
