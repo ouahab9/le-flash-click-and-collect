@@ -157,7 +157,7 @@ class VapeCatalogSeeder extends Seeder
         // Photos des anciens produits : les boissons restent inchangées.
         $legacyImages = [
             'chewing-gum' => 'https://www.protabac.fr/cache/images/product/6d1696bee7835dd96f75f90fc20b01bf-613882hollywoodregularchlorophylle11tetui-copie-37378.png',
-            'bonbons' => 'https://i5.walmartimages.com/seo/Candy-Chocolate-Assorted-Variety-Pack-Snickers-Skittles-Twix-Kit-Kat-Milky-Way-Sour-Patch-Kids-Hershey-s-Air-Heads-More-Stocking-Stuffers-Individuall_a65ae707-7404-4e04-a431-16c848171876.3c35c493e9cbad3ae68683c0f5542c9d.png?odnBg=FFFFFF&odnHeight=640&odnWidth=640',
+            'bonbons' => 'https://blog.rigato.net/wp-content/uploads/2022/07/Mix-di-caramelle-sfuse-per-candy-box-picknmix-1000x667-1.jpg',
             'briquet' => 'https://cdn.shopify.com/s/files/1/0570/0088/6345/products/BICJ3StandardLighter-YellowFront_6f201a5f-2ace-4c4d-be19-23bc33b9000b.jpg?v=1651111269',
         ];
 
