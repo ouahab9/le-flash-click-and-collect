@@ -13,4 +13,7 @@ chown -R www-data:www-data storage bootstrap/cache
 # Prépare la base PostgreSQL avant de démarrer le site.
 php artisan migrate --force
 
+# Importe le catalogue vape sans remettre a zero les stocks existants.
+php artisan db:seed --class="Database\\Seeders\\VapeCatalogSeeder" --force
+
 exec "$@"
