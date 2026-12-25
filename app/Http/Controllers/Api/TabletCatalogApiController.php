@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\\Http\\Controllers\\Api;
 
-use App\Http\Controllers\Controller;
-use App\Models\Category;
-use App\Models\Product;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use App\\Http\\Controllers\\Controller;
+use App\\Models\\Category;
+use App\\Models\\Product;
+use Illuminate\\Http\\JsonResponse;
+use Illuminate\\Http\\Request;
 
 class TabletCatalogApiController extends Controller
 {
@@ -21,7 +21,7 @@ class TabletCatalogApiController extends Controller
                 'name' => $category->name,
                 'description' => $category->description,
                 'active' => (bool) $category->active,
-                'products' => $category->products->map(fn (Product $product) => [
+                'products' => $category->products->map(fn ($product) => [
                     'id' => $product->id,
                     'name' => $product->name,
                     'description' => $product->description,
@@ -30,8 +30,10 @@ class TabletCatalogApiController extends Controller
                     'image' => $product->image,
                     'active' => (bool) $product->active,
                     'age_restricted' => (bool) $product->age_restricted,
-                ])->values(),
-            ]);
+                ])->values()->all(),
+            ])
+            ->values()
+            ->all();
 
         return response()->json([
             'success' => true,
