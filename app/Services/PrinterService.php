@@ -3,12 +3,14 @@
 namespace App\Services;
 
 use App\Models\Order;
+use Carbon\Carbon;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class PrinterService
 {
     private string $host = '127.0.0.1';
+
     private int $port = 9100;
 
     public function printOrder(Order $order): void
@@ -20,7 +22,7 @@ class PrinterService
             3
         );
 
-        if (!$printer) {
+        if (! $printer) {
             throw new RuntimeException(
                 "Imprimante indisponible : $errstr ($errno)"
             );
@@ -37,18 +39,18 @@ class PrinterService
             $ticket .= "TABAC LE FLASH\n";
             $ticket .= "\x1B\x45\x00";
             $ticket .= "TICKET DE COMMANDE\n";
-            $ticket .= str_repeat("-", 48) . "\n";
+            $ticket .= str_repeat('-', 48)."\n";
 
             // Informations client
             $ticket .= "\x1B\x61\x00";
-            $ticket .= "Commande : " . $order->order_number . "\n";
-            $ticket .= "Client : " . $this->clean($order->customer_name) . "\n";
-            $ticket .= "Telephone : " . $order->customer_phone . "\n";
-            $ticket .= "Date : " .
-                \Carbon\Carbon::parse($order->pickup_date)->format('d/m/Y') . "\n";
-            $ticket .= "Retrait : " . substr($order->pickup_time, 0, 5) . "\n";
+            $ticket .= 'Commande : '.$order->order_number."\n";
+            $ticket .= 'Client : '.$this->clean($order->customer_name)."\n";
+            $ticket .= 'Telephone : '.$order->customer_phone."\n";
+            $ticket .= 'Date : '.
+                Carbon::parse($order->pickup_date)->format('d/m/Y')."\n";
+            $ticket .= 'Retrait : '.substr($order->pickup_time, 0, 5)."\n";
 
-            $ticket .= str_repeat("-", 48) . "\n";
+            $ticket .= str_repeat('-', 48)."\n";
             $ticket .= "ARTICLES\n";
 
             // Produits commandés
@@ -62,16 +64,16 @@ class PrinterService
                     2,
                     ',',
                     ' '
-                ) . " EUR";
+                ).' EUR';
 
-                $label = $quantity . " x " . $name;
+                $label = $quantity.' x '.$name;
 
-                $ticket .= $label . "\n";
+                $ticket .= $label."\n";
                 $ticket .= str_pad('', 48 - strlen($price), ' ')
-                    . $price . "\n";
+                    .$price."\n";
             }
 
-            $ticket .= str_repeat("-", 48) . "\n";
+            $ticket .= str_repeat('-', 48)."\n";
 
             // Total
             $total = number_format(
@@ -79,10 +81,10 @@ class PrinterService
                 2,
                 ',',
                 ' '
-            ) . " EUR";
+            ).' EUR';
 
             $ticket .= "\x1B\x45\x01";
-            $ticket .= "TOTAL : " . $total . "\n";
+            $ticket .= 'TOTAL : '.$total."\n";
             $ticket .= "\x1B\x45\x00";
 
             // Paiement au magasin

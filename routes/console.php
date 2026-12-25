@@ -22,6 +22,7 @@ Artisan::command('app:create-admin', function () {
 
     if ($name === '') {
         $this->error('Le nom ne peut pas être vide.');
+
         return 1;
     }
 
@@ -30,11 +31,13 @@ Artisan::command('app:create-admin', function () {
 
     if (strlen($password) < 12) {
         $this->error('Le mot de passe doit contenir au moins 12 caractères.');
+
         return 1;
     }
 
     if (! hash_equals($password, $confirmation)) {
         $this->error('Les mots de passe ne correspondent pas.');
+
         return 1;
     }
 
@@ -46,5 +49,6 @@ Artisan::command('app:create-admin', function () {
     $user->save();
 
     $this->info("Le compte administrateur {$email} est prêt.");
+
     return 0;
 })->purpose('Créer ou réinitialiser le compte administrateur de production');

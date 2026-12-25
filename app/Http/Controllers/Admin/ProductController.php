@@ -146,8 +146,8 @@ class ProductController extends Controller
 
         return back()->with(
             'success',
-            'Stock de "' . $product->name .
-            '" mis à jour : ' . $newStock . ' unité(s).'
+            'Stock de "'.$product->name.
+            '" mis à jour : '.$newStock.' unité(s).'
         );
     }
 

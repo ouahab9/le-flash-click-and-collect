@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\VerifyTabletApiToken;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -20,7 +21,7 @@ return Application::configure(
 
             $middleware->alias([
                 'admin' => AdminMiddleware::class,
-                'tablet.token' => \App\Http\Middleware\VerifyTabletApiToken::class,
+                'tablet.token' => VerifyTabletApiToken::class,
             ]);
         }
     )

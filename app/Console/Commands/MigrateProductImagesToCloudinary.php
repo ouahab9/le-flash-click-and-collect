@@ -7,6 +7,7 @@ use App\Services\CloudinaryImageService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Throwable;
 
@@ -28,20 +29,22 @@ class MigrateProductImagesToCloudinary extends Command
             // Ne pas renvoyer une image déjà hébergée en ligne.
             if (filter_var($product->image, FILTER_VALIDATE_URL)) {
                 $this->line("Déjà en ligne : {$product->name}");
+
                 continue;
             }
 
-            $path = storage_path('app/public/' . $product->image);
+            $path = storage_path('app/public/'.$product->image);
 
-            if (!File::exists($path)) {
+            if (! File::exists($path)) {
                 $this->error("Fichier introuvable : {$product->name}");
                 $errors++;
+
                 continue;
             }
 
             try {
                 $url = $cloudinary->upload(
-                    new \Illuminate\Http\UploadedFile(
+                    new UploadedFile(
                         $path,
                         basename($path),
                         File::mimeType($path),
@@ -50,7 +53,7 @@ class MigrateProductImagesToCloudinary extends Command
                     )
                 );
 
-                if (!filter_var($url, FILTER_VALIDATE_URL)) {
+                if (! filter_var($url, FILTER_VALIDATE_URL)) {
                     throw new \RuntimeException('URL Cloudinary invalide.');
                 }
 

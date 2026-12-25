@@ -9,12 +9,12 @@ use App\Models\Product;
 use App\Services\PickupSlotGenerator;
 use App\Services\PrinterService;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
 use Throwable;
 
 class CheckoutController extends Controller
@@ -45,7 +45,7 @@ class CheckoutController extends Controller
             $product = $products->get((int) $item['product_id']);
             $quantity = (int) $item['quantity'];
 
-            if (!$product || $quantity < 1) {
+            if (! $product || $quantity < 1) {
                 return null;
             }
 
@@ -80,9 +80,9 @@ class CheckoutController extends Controller
         $lastDay = Carbon::today()->addDays(6);
 
         $slots = PickupSlot::whereBetween('date', [
-                $today->toDateString(),
-                $lastDay->toDateString(),
-            ])
+            $today->toDateString(),
+            $lastDay->toDateString(),
+        ])
             ->where('active', true)
             ->where('max_orders', 30)
             ->where('start_time', '>=', '09:00:00')
@@ -90,7 +90,7 @@ class CheckoutController extends Controller
             ->withCount([
                 'orders as active_orders_count' => function ($query) {
                     $query->where('status', '!=', 'cancelled');
-                }
+                },
             ])
             ->orderBy('date')
             ->orderBy('start_time')
@@ -112,7 +112,7 @@ class CheckoutController extends Controller
 
                 // Vérification de l'heure minimale de réservation.
                 $pickupDateTime = Carbon::parse(
-                    $slot->date->toDateString() . ' ' . $slot->start_time
+                    $slot->date->toDateString().' '.$slot->start_time
                 );
 
                 if ($pickupDateTime->lt(now()->addMinutes(10))) {
@@ -157,12 +157,12 @@ class CheckoutController extends Controller
         $phone = preg_replace('/[^0-9+]/', '', $validated['customer_phone']);
 
         if (str_starts_with($phone, '0033')) {
-            $phone = '0' . substr($phone, 4);
+            $phone = '0'.substr($phone, 4);
         } elseif (str_starts_with($phone, '+33')) {
-            $phone = '0' . substr($phone, 3);
+            $phone = '0'.substr($phone, 3);
         }
 
-        if (!preg_match('/^0[1-9][0-9]{8}$/', $phone)) {
+        if (! preg_match('/^0[1-9][0-9]{8}$/', $phone)) {
             return back()->withInput()->withErrors([
                 'customer_phone' => 'Veuillez saisir un numéro de téléphone français valide.',
             ]);
@@ -192,7 +192,7 @@ class CheckoutController extends Controller
                     throw new \RuntimeException('Le créneau choisi ne correspond pas à cette date.');
                 }
 
-                if (!$slot->active) {
+                if (! $slot->active) {
                     throw new \RuntimeException('Ce créneau n’est plus disponible.');
                 }
 
@@ -219,7 +219,7 @@ class CheckoutController extends Controller
                 $pickupTime = $start->format('H:i');
 
                 $pickupDateTime = Carbon::parse(
-                    $pickupDate->toDateString() . ' ' . $pickupTime
+                    $pickupDate->toDateString().' '.$pickupTime
                 );
 
                 if ($pickupDateTime->lt(now()->addMinutes(10))) {
@@ -255,13 +255,13 @@ class CheckoutController extends Controller
                     $quantity = (int) $item['quantity'];
                     $product = $products->get($productId);
 
-                    if (!$product || !$product->active) {
+                    if (! $product || ! $product->active) {
                         throw new \RuntimeException('Un produit de votre panier n’est plus disponible.');
                     }
 
                     if ($quantity < 1 || $product->stock < $quantity) {
                         throw new \RuntimeException(
-                            'Stock insuffisant pour le produit : ' . $product->name
+                            'Stock insuffisant pour le produit : '.$product->name
                         );
                     }
 
@@ -280,11 +280,11 @@ class CheckoutController extends Controller
                 }
 
                 // Vérification de la majorité si nécessaire.
-                if ($hasAgeRestrictedProducts && !$request->boolean('age_confirmed')) {
+                if ($hasAgeRestrictedProducts && ! $request->boolean('age_confirmed')) {
                     throw new \RuntimeException('Vous devez confirmer votre majorité.');
                 }
 
-                $orderNumber = 'FLASH-' . Str::upper(Str::random(10));
+                $orderNumber = 'FLASH-'.Str::upper(Str::random(10));
 
                 // Création de la commande.
                 $order = Order::create([
@@ -362,7 +362,7 @@ class CheckoutController extends Controller
 
     public function paymentReturn(Order $order): RedirectResponse
     {
-        if (!$order->sumup_checkout_id) {
+        if (! $order->sumup_checkout_id) {
             return redirect()->route('checkout.index')
                 ->with('error', 'Aucun paiement SumUp associé à cette commande.');
         }
@@ -372,11 +372,11 @@ class CheckoutController extends Controller
                 ->acceptJson()
                 ->timeout(20)
                 ->get(
-                    'https://api.sumup.com/v0.1/checkouts/' .
+                    'https://api.sumup.com/v0.1/checkouts/'.
                     urlencode($order->sumup_checkout_id)
                 );
 
-            if (!$response->successful()) {
+            if (! $response->successful()) {
                 throw new \RuntimeException('Impossible de vérifier le paiement auprès de SumUp.');
             }
 
@@ -438,7 +438,7 @@ class CheckoutController extends Controller
                 ->lockForUpdate()
                 ->first();
 
-            if (!$lockedOrder || $lockedOrder->payment_status !== 'pending') {
+            if (! $lockedOrder || $lockedOrder->payment_status !== 'pending') {
                 return;
             }
 

@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\DB;
 use App\Models\PickupSlot;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class PickupSlotGenerator
 {
