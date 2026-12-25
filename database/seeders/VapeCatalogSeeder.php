@@ -94,6 +94,45 @@ class VapeCatalogSeeder extends Seeder
             );
         }
 
+        $dojoKitImages = [
+            'fruits-rouges' => 'https://www.levapoteur-discount.fr/50754-large_default/bundle-puff-dojo-blast-15k-fruits-rouges-x2-vaporesso.jpg',
+            'peche-glacee' => 'https://joshnoaco.fr/50454-large_default/puff-dojo-blast-15k-dojo-by-vaporesso.jpg',
+            'love-66' => 'https://www.wevappy.ch/image/data/PUFF/VAPORESSO/DOJO%2015K/love-66-dojo-blast-15k-vaporesso.jpg',
+            'fraise-red-bull' => 'https://joshnoaco.fr/50442-large_default/puff-dojo-blast-15k-dojo-by-vaporesso.jpg',
+        ];
+
+        $dojoPodImages = [
+            'fruits-rouges' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-fruits-rouges-8.jpg?v=1775523050&width=800',
+            'peche-glacee' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-peche-glacee-18.jpg?v=1775523072&width=800',
+            'love-66' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-love-66-pastequefraisementhe-14.jpg?v=1775523063&width=800',
+            'fraise-red-bull' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-fraise-red-bull-6.jpg?v=1775523045&width=800',
+        ];
+
+        $dojoFlavours = [
+            'fruits-rouges' => 'Fruits rouges',
+            'peche-glacee' => 'Pêche glacée',
+            'love-66' => 'Love 66',
+            'fraise-red-bull' => 'Fraise Red Bull',
+        ];
+
+        foreach ($dojoFlavours as $slug => $flavour) {
+            $add(
+                'Dojo Blast 15K - '.$flavour,
+                'dojo-blast-15k-'.$slug,
+                'Kit Dojo Blast 15K Vaporesso, batterie rechargeable et cartouche interchangeable préremplie en 20 mg/ml, saveur '.$flavour.'.',
+                17.90,
+                $dojoKitImages[$slug]
+            );
+
+            $add(
+                'Cartouche Dojo Blast 15K 20 mg/ml - '.$flavour,
+                'cartouche-dojo-blast-15k-'.$slug,
+                'Cartouche de remplacement Dojo Blast 15K préremplie en 20 mg/ml, saveur '.$flavour.'. Vérifier la compatibilité avec la batterie avant utilisation.',
+                8.90,
+                $dojoPodImages[$slug]
+            );
+        }
+
         foreach ($items as $item) {
             $product = Product::firstOrNew(['slug' => $item['slug']]);
             $isNew = ! $product->exists;
