@@ -176,7 +176,7 @@ class VapeCatalogSeeder extends Seeder
             [
                 'names' => ['Feuilles slim à rouler OCB', 'Feuilles-slim-a-rouler-ocb'],
                 'slugs' => ['feuilles-slim-a-rouler-ocb'],
-                'image' => 'https://www.pw-distribution.fr/oscthumb.php?f=jpg&h=&hash=2a147f12158132d057abd4e2f7a128e0&q=95&src=oZ7U2OPOlOXY4M7pmNXpztDS6d3X29Hh3d_Y06HX4N3mzdTV4pvS48rM1-Kbz9vezt7b0dyjypLk3uHV29uS1dGZ3OLS0p_f3s7j0trfmNrY39vKn-ehmaOZlqDZ3NA.&w=',
+                'image' => 'https://www.donpealo.cz/admin/photos/ModuleItem/48/23014100.jpg',
             ],
             [
                 'names' => ['Filtre en stick OCB noir', 'Filtre en stick OCB Noir'],
