@@ -1,18 +1,15 @@
 <?php
 
-namespace App\\Http\\Controllers\\Api;
+namespace App\Http\Controllers\Api;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Category;
-use App\\Models\\Product;
-use Illuminate\\Http\\JsonResponse;\nuse Illuminate\\Http\\Request;
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class TabletCatalogApiController extends Controller
 {
-    /**
-     * Retourne le catalogue du magasin, y compris les produits inactifs
-     * et en rupture afin que l'équipe puisse contrôler le stock.
-     */
     public function index(): JsonResponse
     {
         $categories = Category::query()
@@ -39,6 +36,23 @@ class TabletCatalogApiController extends Controller
         return response()->json([
             'success' => true,
             'data' => $categories,
+        ]);
+    }
+
+    public function updateStock(Request $request, Product $product): JsonResponse
+    {
+        $validated = $request->validate([
+            'stock' => ['required', 'integer', 'min:0', 'max:1000000'],
+        ]);
+
+        $product->update(['stock' => $validated['stock']]);
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'id' => $product->id,
+                'stock' => (int) $product->fresh()->stock,
+            ],
         ]);
     }
 }
