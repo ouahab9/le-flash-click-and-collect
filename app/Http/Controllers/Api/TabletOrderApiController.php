@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderItem;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -126,7 +127,7 @@ class TabletOrderApiController extends Controller
             'pickup_time' => $order->pickup_time,
             'total' => (float) $order->total,
             'created_at' => $order->created_at?->toIso8601String(),
-            'items' => $order->items->map(fn ($item) => [
+            'items' => $order->items->map(fn (OrderItem $item) => [
                 'name' => $item->product_name,
                 'quantity' => $item->quantity,
                 'unit_price' => (float) $item->unit_price,
