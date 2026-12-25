@@ -105,7 +105,7 @@ class VapeCatalogSeeder extends Seeder
             'fruits-rouges' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-fruits-rouges-8.jpg?v=1775523050&width=800',
             'peche-glacee' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-peche-glacee-18.jpg?v=1775523072&width=800',
             'love-66' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-love-66-pastequefraisementhe-14.jpg?v=1775523063&width=800',
-            'fraise-red-bull' => 'https://www.vapevo.com/cdn/shop/files/pod-vaporesso-dojo-blast-15k-20mg-10ml-fraise-red-bull-6.jpg?v=1775523045&width=800',
+            'fraise-red-bull' => 'https://klops.fr/24635-super_large/cartouche-dojo-blast-15k-fraise-red-bull.jpg',
         ];
 
         $dojoFlavours = [
