@@ -51,9 +51,14 @@
         }
 
         .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 25px;
             font-weight: 900;
         }
+
+        .brand-mark { width: 36px; height: 36px; flex: 0 0 36px; }
 
         .brand-subtitle {
             display: block;
@@ -318,9 +323,8 @@
                 padding: 0;
             }
 
-            .brand-logo {
-                font-size: 13px;
-            }
+            .brand-logo { font-size: 13px; gap: 5px; }
+            .brand-mark { width: 28px; height: 28px; flex-basis: 28px; }
 
             .brand-subtitle,
             .nav-label,
@@ -382,7 +386,7 @@
 
         <div class="brand">
             <div>
-                <div class="brand-logo">LE FLASH</div>
+                <div class="brand-logo"><x-application-logo class="brand-mark" /> LE FLASH</div>
 
                 <span class="brand-subtitle">
                     ESPACE ADMINISTRATION
